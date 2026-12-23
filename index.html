@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>リダイレクト中...</title>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const targetUrl = 'https://www.google.com'; // ここに開きたいURLを設定
+
+      // 新しいタブで開くことを試みる
+      const newWindow = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+
+      // ポップアップブロックされた場合、画面に案内を表示する
+      if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+        const msg = document.getElementById('message');
+        msg.textContent = 'ブラウザのポップアップブロックにより自動起動できませんでした。下のリンクをクリックしてください。';
+      }
+    });
+  </script>
+</head>
+<body>
+  <p id="message">別のサイトを新しいタブで開いています...</p>
+  <p>
+    <!-- ブロックされた場合や自動で開かない場合のフォールバック -->
+    <a href="https://www.google.com" target="_blank" rel="noopener noreferrer">
+      こちらをクリックして移動する
+    </a>
+  </p>
+</body>
+</html>
